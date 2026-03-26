@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>貪吃蛇（示範）</title>
+    <link rel="stylesheet" href="snake.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="title">貪吃蛇</div>
+        <div class="stats">
+          <span>分数：<strong id="scoreEl">0</strong></span>
+          <span>最高：<strong id="bestEl">0</strong></span>
+          <span>速度：<strong id="speedEl">—</strong></span>
+        </div>
+      </header>
+
+      <section class="boardWrap">
+        <canvas id="gameCanvas" width="520" height="520" aria-label="貪吃蛇遊戲画面" role="img"></canvas>
+
+        <div id="overlay" class="overlay" role="status" aria-live="polite">
+          <div class="overlay__card">
+            <div id="overlayText" class="overlay__text">點擊「开始」玩</div>
+            <div class="overlay__actions">
+              <button id="startBtn" class="btn btn--primary" type="button">开始</button>
+              <button id="restartBtn" class="btn" type="button" hidden>重新开始</button>
+              <button id="pauseBtn" class="btn" type="button">暂停</button>
+            </div>
+            <div class="overlay__hint">
+              使用下方按钮或鍵盘控制方向（WASD / 上下左右）；蛇吃到食物后会变长，且会随着分数增加而加快。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="方向控制">
+        <div class="controls__grid">
+          <div></div>
+          <button class="dirBtn" type="button" data-dir="up" aria-label="向上">▲</button>
+          <div></div>
+          <button class="dirBtn" type="button" data-dir="left" aria-label="向左">◀</button>
+          <button class="dirBtn dirBtn--mid" type="button" data-dir="down" aria-label="向下">▼</button>
+          <button class="dirBtn" type="button" data-dir="right" aria-label="向右">▶</button>
+        </div>
+        <div class="controls__foot muted">
+          提示：不能直接反向移动（例如向上时不能立刻向下）。
+        </div>
+      </section>
+    </div>
+
+    <script src="js/snake.js"></script>
+  </body>
+</html>
+
